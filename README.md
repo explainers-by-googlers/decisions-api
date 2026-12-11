@@ -260,6 +260,7 @@ To make on-device decision models dependable for the web, the design targets sev
 - **Parallel Multi-Question Evaluation:** Grouping multiple questions into one schema lets the runtime encode the input once and answer all questions in parallel, saving latency and battery.
 - **Predictable Option Behavior:**
   - *Practical Option Limits:* Single-pass evaluation works best with a bounded number of options per question (e.g., 2–16 in compact models); maximum counts are backend-dependent, and larger catalogs can be filtered in stages.
+  - *Descriptive Options:* Because user agents may use compact or embedding-based backends that score inputs against options by semantic similarity, option `description` fields work best when written as short, concrete descriptions of what matching inputs look like or express—rather than terse labels, abstract classification rules, or negated exclusions.
   - *Graceful Fallbacks & Ambiguity:* Schemas can include catch-all options (like `"other"` or `"none"`). When options overlap or inputs are unclear, scores reflect that uncertainty with lower `confidence`.
   - *Order Independence:* The order in which options are listed should not bias their scores.
 - **Clear Input & Context Limits:** On-device models have finite context windows. Similar to the [Prompt API](https://github.com/webmachinelearning/prompt-api), developers need ways to check how much capacity a schema and input use, and receive clear errors rather than silent truncation when limits are exceeded.
